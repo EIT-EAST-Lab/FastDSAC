@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FastDSAC</title>
+    <meta
+      name="description"
+      content="FastDSAC scales maximum entropy stochastic reinforcement learning to high-dimensional humanoid control."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header" aria-label="Site navigation">
+      <a class="brand" href="#top">FastDSAC</a>
+      <nav>
+        <a href="#overview">Overview</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#demos">Demos</a>
+        <a href="#citation">Citation</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <video
+          class="hero-video"
+          src="assets/videos/real/motion-tracking.mp4"
+          poster="assets/figures/hero-motion-poster.jpg"
+          autoplay
+          muted
+          loop
+          playsinline
+        ></video>
+        <div class="hero-overlay"></div>
+        <div class="hero-inner">
+          <p class="eyebrow">Maximum Entropy RL for High-Dimensional Humanoid Control</p>
+          <h1>FastDSAC</h1>
+          <p class="hero-copy">
+            Unlocking stochastic policies in high-dimensional humanoid control with dimension-wise
+            entropy modulation and a continuous distributional critic.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="https://arxiv.org/abs/2603.12612">Paper</a>
+            <a class="button" href="https://github.com/EIT-EAST-Lab/FastDSAC_official">Code</a>
+          </div>
+        </div>
+        <div class="metrics">
+          <div><strong class="metric-word">High-dimensional</strong><span>HumanoidBench control</span></div>
+          <div><strong>35</strong><span>benchmark tasks</span></div>
+          <div><strong>~880 / ~700</strong><span>Basketball / Balance Hard returns</span></div>
+        </div>
+      </section>
+
+      <section id="overview" class="section overview">
+        <div class="section-head">
+          <p class="section-label">Overview</p>
+          <h2>Fast stochastic control without giving up high-throughput training.</h2>
+        </div>
+        <div class="overview-grid">
+          <p>
+            Modern humanoid RL is dominated by deterministic policy gradients because they remain
+            stable in massively parallel simulators. FastDSAC shows that maximum entropy RL can
+            compete in this regime when exploration and value estimation are redesigned for large
+            action spaces.
+          </p>
+          <p>
+            The method keeps the efficient FastTD3-style training recipe, but replaces uniform
+            action noise with a learned exploration budget and models returns with a continuous
+            Gaussian critic.
+          </p>
+        </div>
+        <div class="teaser-row">
+          <figure>
+            <img src="assets/figures/basketball-teaser.png" alt="Basketball performance teaser" />
+            <figcaption>Basketball: precision whole-body coordination.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/figures/balance-hard-teaser.png" alt="Balance Hard performance teaser" />
+            <figcaption>Balance Hard: stability under high-dimensional control.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="method" class="section method">
+        <div class="section-head compact">
+          <p class="section-label">Method</p>
+          <h2>Two algorithmic pieces carry the scaling.</h2>
+        </div>
+
+        <div class="method-panels">
+          <article>
+            <span>01</span>
+            <h3>Dimension-wise Entropy Modulation</h3>
+            <p>
+              DEM learns an action-wise variance budget, suppressing noise on precision-critical
+              joints while preserving exploration capacity on redundant or task-irrelevant
+              dimensions.
+            </p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Continuous Distributional Critic</h3>
+            <p>
+              A Gaussian return critic avoids fixed C51 supports and quantization artifacts,
+              improving value fidelity across tasks with different reward scales.
+            </p>
+          </article>
+        </div>
+
+        <figure class="architecture-panel">
+          <div class="image-rail">
+            <img src="assets/figures/architecture.png" alt="FastDSAC architecture" />
+          </div>
+          <figcaption>
+            FastDSAC architecture. The figure is presented as a horizontal rail to preserve the
+            original paper scale and keep labels readable.
+            <a href="assets/figures/architecture.png">Open full-size</a>
+          </figcaption>
+        </figure>
+
+      </section>
+
+      <section id="results" class="section results">
+        <div class="section-head">
+          <p class="section-label">Results</p>
+          <h2>Basketball near 900 and Balance Hard near 700.</h2>
+          <p class="section-note">
+            Main benchmark panels come first. Multi-seed IQM curves with 95% confidence intervals
+            then provide statistical evidence for the hardest standout tasks.
+          </p>
+        </div>
+
+        <figure class="paper-figure main-figure">
+          <img src="assets/figures/main-results.png" alt="Main benchmark comparison from the paper" />
+          <figcaption>
+            Latest aggregate benchmark comparison.
+            <a href="assets/figures/main-results.png">Open full-size</a>
+          </figcaption>
+        </figure>
+
+        <div class="iqm-evidence">
+          <figure class="paper-figure main-figure">
+            <img
+              src="assets/figures/final-iqm-balance-basketball.png"
+              alt="Multi-seed IQM with 95 percent confidence intervals on Basketball and Balance Hard"
+            />
+            <figcaption>
+              Basketball and Balance Hard: multi-seed IQM with 95% confidence intervals.
+              <a href="assets/figures/final-iqm-balance-basketball.png">Open full-size</a>
+            </figcaption>
+          </figure>
+          <figure class="paper-figure main-figure">
+            <img
+              src="assets/figures/window-final-iqm.png"
+              alt="Multi-seed IQM with 95 percent confidence intervals on Window"
+            />
+            <figcaption>
+              Window: multi-seed IQM with 95% confidence intervals.
+              <a href="assets/figures/window-final-iqm.png">Open full-size</a>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="result-block">
+          <figure class="paper-figure">
+            <img src="assets/figures/humanoidbench-results.png" alt="Full HumanoidBench results" />
+            <figcaption>
+              Full HumanoidBench benchmark results.
+              <a href="assets/figures/humanoidbench-results.png">Open full-size</a>
+            </figcaption>
+          </figure>
+          <figure class="paper-figure wide">
+            <img
+              src="assets/figures/isaaclab-playground-results.png"
+              alt="IsaacLab and MuJoCo Playground benchmark results"
+            />
+            <figcaption>
+              IsaacLab and MuJoCo Playground full results.
+              <a href="assets/figures/isaaclab-playground-results.png">Open full-size</a>
+            </figcaption>
+          </figure>
+        </div>
+
+        <figure class="paper-figure runtime-figure">
+          <img src="assets/figures/wallclock.png" alt="Wall-clock comparison" />
+          <figcaption>
+            Wall-clock comparison against FastTD3.
+            <a href="assets/figures/wallclock.png">Open full-size</a>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="demos" class="section demos">
+        <div class="section-head">
+          <p class="section-label">Demos</p>
+          <h2>HumanoidBench comparisons, MuJoCo Playground, and real G1 transfer.</h2>
+        </div>
+
+        <h3 class="demo-title">HumanoidBench: FastDSAC vs FastTD3</h3>
+        <div class="hb-grid">
+          <article>
+            <h4>Basketball · FastDSAC</h4>
+            <img src="assets/videos/hb/fastdsac-basketball.gif" alt="FastDSAC Basketball" />
+          </article>
+          <article>
+            <h4>Basketball · FastTD3</h4>
+            <video
+              src="assets/videos/hb/fasttd3-basketball.mp4"
+              poster="assets/posters/fasttd3-basketball.jpg"
+              controls
+              muted
+              playsinline
+            ></video>
+          </article>
+          <article>
+            <h4>Balance Hard · FastDSAC</h4>
+            <img src="assets/videos/hb/fastdsac-balance-hard.gif" alt="FastDSAC Balance Hard" />
+          </article>
+          <article>
+            <h4>Balance Hard · FastTD3</h4>
+            <video
+              src="assets/videos/hb/fasttd3-balance-hard.mp4"
+              poster="assets/posters/fasttd3-balance-hard.jpg"
+              controls
+              muted
+              playsinline
+            ></video>
+          </article>
+        </div>
+
+        <h3 class="demo-title">MuJoCo Playground</h3>
+        <div class="video-grid four">
+          <article>
+            <img src="assets/videos/mp/g1-flat.gif" alt="G1 flat terrain MuJoCo Playground demo" />
+            <h4>G1 Flat</h4>
+          </article>
+          <article>
+            <img src="assets/videos/mp/g1-rough.gif" alt="G1 rough terrain MuJoCo Playground demo" />
+            <h4>G1 Rough</h4>
+          </article>
+          <article>
+            <img src="assets/videos/mp/t1-flat.gif" alt="T1 flat terrain MuJoCo Playground demo" />
+            <h4>T1 Flat</h4>
+          </article>
+          <article>
+            <img src="assets/videos/mp/t1-rough.gif" alt="T1 rough terrain MuJoCo Playground demo" />
+            <h4>T1 Rough</h4>
+          </article>
+        </div>
+
+        <h3 class="demo-title">Unitree G1 zero-shot deployment</h3>
+        <div class="video-grid">
+          <article>
+            <video
+              src="assets/videos/real/locomotion-forward-backward.mp4"
+              poster="assets/posters/locomotion-forward-backward.jpg"
+              controls
+              muted
+              playsinline
+            ></video>
+            <h4>Forward / backward locomotion</h4>
+          </article>
+          <article>
+            <video
+              src="assets/videos/real/motion-tracking.mp4"
+              poster="assets/posters/motion-tracking.jpg"
+              controls
+              muted
+              playsinline
+            ></video>
+            <h4>Motion tracking</h4>
+          </article>
+          <article>
+            <video
+              src="assets/videos/real/robustness-test.mp4"
+              poster="assets/posters/robustness-test.jpg"
+              controls
+              muted
+              playsinline
+            ></video>
+            <h4>Robustness test</h4>
+          </article>
+        </div>
+      </section>
+
+      <section id="citation" class="section citation">
+        <div class="section-head compact">
+          <p class="section-label">Citation</p>
+          <h2>FastDSAC preprint</h2>
+        </div>
+        <pre><code>@article{xue2026fastdsac,
+  title   = {FastDSAC: Unlocking the Potential of Maximum Entropy RL in High-Dimensional Humanoid Control},
+  author  = {Xue, Jun and Wang, Junze and Wang, Shanze and Zhang, Xinming and Chen, Yanjun and Zhang, Wei},
+  journal = {arXiv preprint arXiv:2603.12612},
+  year    = {2026},
+  doi     = {10.48550/arXiv.2603.12612},
+  url     = {https://arxiv.org/abs/2603.12612}
+}</code></pre>
+      </section>
+    </main>
+
+    <footer>
+      <span>FastDSAC</span>
+      <a href="https://github.com/EIT-EAST-Lab/FastDSAC_official">Code</a>
+      <a href="https://arxiv.org/abs/2603.12612">Paper</a>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
